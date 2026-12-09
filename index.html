@@ -2,13 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0e0e10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Nombre aléatoire</title>
 <meta name="description" content="Générateur de nombre aléatoire simple, optimisé pour mobile.">
 <style>
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   html, body { height: 100%; margin: 0; }
   body {
     background: radial-gradient(circle at 50% 30%, #1d1d22 0%, #0e0e10 70%);
@@ -63,7 +63,7 @@
   var c = 0, busy = false;
   var n = document.getElementById('n'), go = document.getElementById('go'), ring = document.getElementById('ring');
   var mi = document.getElementById('min'), ma = document.getElementById('max');
-  document.getElementById('t').addEventListener('click', function () { c = c >= 10 ? 0 : c + 1; });
+  document.getElementById('t').addEventListener('pointerdown', function () { c = c >= 10 ? 0 : c + 1; });
   function r(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
   go.addEventListener('click', function () {
     if (busy) return;
@@ -78,6 +78,21 @@
       if (i >= total) { busy = false; ring.classList.add('done'); return; }
       setTimeout(tick, 45 + i * 6);
     })();
+  });
+})();
+</script>
+<script>
+// Bloque le zoom par double-tap et le pincement sur iOS
+(function () {
+  var last = 0;
+  document.addEventListener('touchend', function (e) {
+    var now = Date.now();
+    var tag = e.target && e.target.tagName;
+    if (now - last < 350 && tag !== 'INPUT') e.preventDefault();
+    last = now;
+  }, { passive: false });
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (g) {
+    document.addEventListener(g, function (e) { e.preventDefault(); });
   });
 })();
 </script>
