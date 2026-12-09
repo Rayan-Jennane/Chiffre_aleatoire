@@ -4,7 +4,7 @@ Générateur de nombre aléatoire pour mobile. Une seule page, sans dépendance,
 
 Le tirage est **aléatoire**... ou presque. Disons qu'il est honnête tant qu'on ne lui demande pas gentiment de ne pas l'être (voir [le coup de pouce](#le-coup-de-pouce)).
 
-**Démo :** `https://TON-PSEUDO.github.io/nombre`
+**Démo :** `https://Rayan-Jennane.github.io/chiffre_aleatoire`
 
 ## Fonctionnalités
 
